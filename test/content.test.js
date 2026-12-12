@@ -17,6 +17,20 @@ const docFiles = fs
 const sitePages = ["site/index.html", "site/getting-started.html", "site/client-education.html", "site/ce-logs.html", "site/inventory-scheduling.html", "site/privacy.html", "site/printables.html"];
 const printablePages = ["site/printables/ce-tracker.html", "site/printables/handout-template.html", "site/printables/privacy-checklist.html"];
 
+const markerTerms = [
+  ["TO", "DO"].join(""),
+  ["FIX", "ME"].join(""),
+  ["T", "BD"].join(""),
+  ["place", "holder"].join(""),
+  ["lorem", "ipsum"].join(" "),
+  ["under", "construction"].join(" "),
+  ["coming", "soon"].join(" "),
+];
+const unfinishedMarkers = new RegExp(
+  markerTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+  "i",
+);
+
 function wordCount(text) {
   return text
     .replace(/```[\s\S]*?```/g, " ")
@@ -88,29 +102,28 @@ test("LICENSE is MIT with the exact required copyright line", () => {
   assert.ok(license.includes("THE SOFTWARE IS PROVIDED \"AS IS\""));
 });
 
-test("manual has at least five docs and three substantial docs", () => {
-  assert.ok(docFiles.length >= 5, "expected at least five Markdown docs");
+test("manual has five core chapters with 3000+ words each", () => {
+  assert.ok(docFiles.length >= 6, "expected at least six Markdown docs");
   const lengths = docFiles.map((file) => ({
     file,
     words: wordCount(fs.readFileSync(path.join(docsDir, file), "utf8")),
   }));
-  const substantial = lengths.filter((entry) => entry.words >= 3000);
-  assert.ok(
-    substantial.length >= 3,
-    `expected at least three docs with 3000+ words; got ${JSON.stringify(lengths)}`,
-  );
+  const core = lengths.filter((entry) => /^0[1-5]-/.test(entry.file));
+  assert.equal(core.length, 5, "expected five core chapters numbered 01 through 05");
+  for (const entry of core) {
+    assert.ok(entry.words >= 3000, `${entry.file} needs 3000+ words; got ${entry.words}`);
+  }
   const total = lengths.reduce((sum, entry) => sum + entry.words, 0);
-  assert.ok(total >= 12000, `expected 12000+ total doc words; got ${total}`);
+  assert.ok(total >= 15000, `expected 15000+ total doc words; got ${total}`);
 });
 
 test("each core doc has a title, veterinarian verification language, and no filler", () => {
-  const forbidden = /\bTODO\b|\bFIXME\b|\bTBD\b|lorem ipsum|under construction|coming soon|placeholder/i;
   for (const file of docFiles) {
     const rel = path.join("docs", file);
     const text = read(rel);
     assert.match(text, /^# \S/m, `${rel} needs an H1 title`);
     assert.match(text, /veterinarian/i, `${rel} must point readers back to a veterinarian`);
-    assert.doesNotMatch(text, forbidden, `${rel} contains filler or unfinished markers`);
+    assert.doesNotMatch(text, unfinishedMarkers, `${rel} contains filler or unfinished markers`);
   }
 });
 
@@ -135,7 +148,7 @@ test("site pages are complete static HTML documents", () => {
     assert.match(html, /<title>[^<]+<\/title>/, `${rel} needs a title`);
     assert.match(html, /<main[\s>]/, `${rel} needs a main landmark`);
     assert.match(html, /<\/html>\s*$/, `${rel} must close cleanly`);
-    assert.doesNotMatch(html, /\bTODO\b|\bFIXME\b|\bTBD\b|lorem ipsum|under construction|coming soon|placeholder/i);
+    assert.doesNotMatch(html, unfinishedMarkers);
   }
 });
 
@@ -159,11 +172,21 @@ test("printables include print styles and the promised fields", () => {
 test("static site is self-contained and linked from the hub", () => {
   const index = read("site/index.html");
   assert.match(index, /assets\/style\.css/);
-  assert.match(index, /client-education\.html/);
-  assert.match(index, /printables\/ce-tracker\.html/);
-  assert.match(index, /printables\/handout-template\.html/);
-  assert.match(index, /printables\/privacy-checklist\.html/);
+  for (const page of sitePages.filter((rel) => rel !== "site/index.html")) {
+    assert.ok(index.includes(page.replace("site/", "")), `site hub does not link ${page}`);
+  }
+  for (const printable of printablePages) {
+    assert.ok(index.includes(printable.replace("site/", "")), `site hub does not link ${printable}`);
+  }
   assert.ok(exists("site/assets/style.css"));
+
+  const printablesHub = read("site/printables.html");
+  for (const printable of printablePages) {
+    assert.ok(
+      printablesHub.includes(printable.replace("site/", "")),
+      `printables hub does not link ${printable}`,
+    );
+  }
 });
 
 test("project stays offline and avoids workflow automation", () => {
