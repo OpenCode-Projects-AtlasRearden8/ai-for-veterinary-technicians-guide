@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CE Tracker | Vet Tech AI Guide</title>
+  <meta name="description" content="A printable continuing-education tracker for veterinary technicians and assistants, with renewal snapshot, session log, category totals, and proof checklist.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      .sheet { border: 0; padding: 0; }
+      .tracker-table td { height: 1.55rem; }
+    }
+    .tracker-table td { height: 1.7rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Vet Tech <span>AI Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../getting-started.html">Start</a></li>
+          <li><a href="../client-education.html">Handouts</a></li>
+          <li><a href="../ce-logs.html">CE logs</a></li>
+          <li><a href="../inventory-scheduling.html">Inventory</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../printables.html">Printables</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="no-print print-tip">Print this page with Ctrl+P or Cmd+P. Navigation and this note are hidden on paper.</p>
+
+    <section class="sheet">
+      <h1>Continuing Education Tracker</h1>
+      <p class="small">Education only. Confirm your requirements with your state veterinary board or credentialing body. Keep proof for every entry.</p>
+
+      <h2>Renewal snapshot</h2>
+      <div class="field"><label for="credential">Credential</label><span class="line" id="credential"></span></div>
+      <div class="field"><label for="renewal">Renewal date</label><span class="line" id="renewal"></span></div>
+      <div class="field"><label for="cycle">Cycle length</label><span class="line" id="cycle"></span></div>
+      <div class="field"><label for="total">Total hours required</label><span class="line" id="total"></span></div>
+      <div class="field"><label for="categories">Required categories</label><span class="line" id="categories"></span></div>
+      <div class="field"><label for="limits">Category limits</label><span class="line" id="limits"></span></div>
+      <div class="field"><label for="checked">Where I checked</label><span class="line" id="checked"></span></div>
+      <div class="field"><label for="checkdate">Date checked</label><span class="line" id="checkdate"></span></div>
+
+      <h2>Session log</h2>
+      <div class="table-wrap">
+        <table class="tracker-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Title</th>
+              <th scope="col">Provider</th>
+              <th scope="col">Format</th>
+              <th scope="col">Hours</th>
+              <th scope="col">Category</th>
+              <th scope="col">Proof location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Category totals</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Hours completed</th><th scope="col">Hours required</th><th scope="col">Remaining</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Medical</td><td></td><td></td><td></td></tr>
+            <tr><td>Law and ethics</td><td></td><td></td><td></td></tr>
+            <tr><td>Communication</td><td></td><td></td><td></td></tr>
+            <tr><td>Practice management</td><td></td><td></td><td></td></tr>
+            <tr><td>Other</td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Proof checklist</h2>
+      <div class="checkline"><input type="checkbox" id="proof1"><label for="proof1">Every session has a certificate, attendance confirmation, transcript, or other proof.</label></div>
+      <div class="checkline"><input type="checkbox" id="proof2"><label for="proof2">Proof files are named by date and title.</label></div>
+      <div class="checkline"><input type="checkbox" id="proof3"><label for="proof3">Proof is stored in one binder or one digital folder.</label></div>
+      <div class="checkline"><input type="checkbox" id="proof4"><label for="proof4">A summary page shows renewal date, total hours, and category totals.</label></div>
+      <div class="checkline"><input type="checkbox" id="proof5"><label for="proof5">I did a thirty-minute audit dry run this year.</label></div>
+
+      <h2>Monthly review notes</h2>
+      <p class="small">Write the date and one line about what changed. A tracker with review dates is easier to trust.</p>
+      <div class="writein"></div>
+      <div class="writein"></div>
+      <div class="writein"></div>
+
+      <div class="review-card">
+        <strong>Review reminder:</strong> check requirements at the official board site before each renewal and keep a dated note of what you confirmed. This tracker is a workflow tool, not legal or regulatory advice.
+      </div>
+    </section>
+
+    <p class="no-print"><a class="button secondary" href="../printables.html">Back to printables</a></p>
+  </main>
+</body>
+</html>

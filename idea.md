@@ -1,0 +1,6 @@
+Problem: A small-animal veterinary technician has CE certificates on a corkboard, hours in a notebook, and two conference badges in a drawer three weeks before a renewal deadline, and cannot quickly prove which sessions count toward the required subject categories.
+Who: Early-career veterinary technicians and assistants in small-animal clinics, especially people in states with multi-year CE renewal cycles and no dedicated training coordinator.
+Today: They cope with paper logs, a shared spreadsheet, calendar reminders, and memory; badges get lost, categories are guessed, and client handouts get written from scratch after a full appointment day, so handouts are skipped or filled with jargon.
+Alternatives: State board PDFs plus a clinic CE binder are authoritative but not searchable, have no reminders, and offer nothing for client handouts; generic note apps and spreadsheet templates are flexible but lack veterinary-specific CE categories, privacy prompts, and plain-English handout scaffolding.
+Why this wins: It pairs a printable CE tracker with practical category guidance, verification-first AI workflows for plain-English handouts, inventory and scheduling routines built for five-minute gaps, and privacy checklists that keep client data out of AI tools, all offline, local-first, and free.
+VERDICT: BUILD

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and Verification | Vet Tech AI Guide</title>
+  <meta name="description" content="Two habits that make AI safe in a veterinary clinic: de-identification before the prompt and verification before the answer is used.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Vet Tech <span>AI Guide</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="getting-started.html">Start</a></li>
+          <li><a href="client-education.html">Handouts</a></li>
+          <li><a href="ce-logs.html">CE logs</a></li>
+          <li><a href="inventory-scheduling.html">Inventory</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="printables.html">Printables</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Chapter 5</p>
+    <h1>Privacy and verification: the two habits that make AI safe</h1>
+    <p class="lede">One habit protects people: remove identifiers before you type. The other protects patients and your credibility: check every important claim before it goes out.</p>
+
+    <div class="notice">
+      <strong>Education only.</strong> This guide is not legal advice and does not replace your clinic's privacy policy, your state board's rules, or your employer's training. When they conflict, follow your clinic and the law.
+    </div>
+
+    <h2>The de-identification ladder</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Level</th><th scope="col">What you do</th><th scope="col">Use it for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>Raw names, numbers, dates, details</td><td>Never in a public AI tool</td></tr>
+          <tr><td>1</td><td>Remove direct identifiers</td><td>Short internal notes</td></tr>
+          <tr><td>2</td><td>Generalize the patient</td><td>Most drafting tasks</td></tr>
+          <tr><td>3</td><td>Generalize the situation</td><td>Workflow and language tasks</td></tr>
+          <tr><td>4</td><td>Invent a parallel example</td><td>Tasks that need realistic detail</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Safe and unsafe prompts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Unsafe</th><th scope="col">Safer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>"Rewrite this handout for Bella, the Smith family's beagle."</td><td>"Rewrite this approved handout about a general chronic condition at a sixth-grade reading level."</td></tr>
+          <tr><td>"My 2 p.m. client wants to know if the lump is cancer."</td><td>Do not ask AI. Route the question to the veterinarian.</td></tr>
+          <tr><td>"Summarize this invoice for account 44821."</td><td>"Here is a list of supply items with quantities only. Group them by storage area."</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Before you paste</h2>
+    <ul class="checklist">
+      <li>No client, patient, or coworker names.</li>
+      <li>No contact details, record numbers, or exact dates.</li>
+      <li>No photos or screenshots with identifiers.</li>
+      <li>The patient is described in general terms.</li>
+      <li>The task is language, structure, or organization, not a medical decision.</li>
+      <li>The tool is approved, or the data is fully fictional.</li>
+      <li>The conversation will be cleared or handled per clinic policy.</li>
+    </ul>
+    <p><a class="button secondary" href="printables/privacy-checklist.html">Print the full checklist</a></p>
+
+    <h2>Verification is a second habit</h2>
+    <p>A fluent answer is not evidence. AI can produce a confident, well-formatted, completely wrong statement. Verification means you can point to the source of every important claim. If you cannot, the claim does not go out.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Claim type</th><th scope="col">Where to check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Medical fact</td><td>Your veterinarian and the clinic's approved references; AVMA or AAHA for general guidance</td></tr>
+          <tr><td>Regulatory requirement</td><td>Your state veterinary board or credentialing body</td></tr>
+          <tr><td>Clinic rule</td><td>Clinic policy, practice manager, or medical director</td></tr>
+          <tr><td>Inventory or schedule fact</td><td>The count sheet, appointment book, or process owner</td></tr>
+          <tr><td>Product-specific fact</td><td>The manufacturer's label or prescribing information</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Likely AI errors to watch for</h2>
+    <ul>
+      <li>Invented citations that look plausible but do not exist.</li>
+      <li>Made-up doses, timelines, or statistics.</li>
+      <li>Species mix-ups, such as a dog answer for a cat question.</li>
+      <li>Outdated guidance from before a recommendation changed.</li>
+      <li>"Studies show" with no source.</li>
+      <li>General education blended with a treatment recommendation.</li>
+    </ul>
+
+    <h2>Scripts for uncertainty</h2>
+    <p><strong>To a client:</strong> "I want to give you the right answer, so let me check with the veterinarian and get back to you today."</p>
+    <p><strong>To a coworker:</strong> "I am not sure that is current. Can we check the clinic's approved source before we use it?"</p>
+    <p><strong>To yourself:</strong> "If I cannot name the source, I do not use the claim."</p>
+
+    <h2>If something goes wrong</h2>
+    <p>Stop, do not paste more, delete the conversation if you can, and tell your supervisor or privacy contact. Do not hide it. A fast report is better than a slow discovery. If a handout contains an error, stop using it, tell the reviewer, correct the file, and replace printed copies.</p>
+
+    <p>
+      <a class="button" href="../docs/05-privacy-verification.md">Read the full chapter</a>
+      <a class="button secondary" href="printables/privacy-checklist.html">Open the checklist</a>
+      <a class="button secondary" href="printables.html">Next: printables</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Education only. Not diagnosis, treatment, or dosing advice. Verify with your veterinarian and official sources.</p>
+      <p>Copyright (c) 2026 Asdale Dynamics, LLC. MIT licensed.</p>
+    </div>
+  </footer>
+</body>
+</html>

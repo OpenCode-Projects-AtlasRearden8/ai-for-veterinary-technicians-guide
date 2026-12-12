@@ -1,0 +1,16 @@
+{
+  "name": "ai-for-veterinary-technicians-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A beginner-friendly, education-only manual for veterinary technicians and assistants using AI for CE logs, client handouts, inventory notes, and scheduling.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Asdale Dynamics, LLC",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
